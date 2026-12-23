@@ -5,6 +5,7 @@ Run:  python3 build.py
 Out:  dist/     the site to deploy (wolkcoffee.co.uk)
       preview/  flat copy with relative links, for previewing only
 Photos: photos.py makes source/photos/ from the originals.
+Home page animation: story.js.
 
 All copy, prices and facts live in this file. Prices come from
 WOLK_HQ/menu-master.xlsx (Square export 15.09.2026). When a price changes
@@ -198,81 +199,10 @@ FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">'
            '<circle cx="24" cy="24" r="3.5" fill="#000"/></svg>')
 
 # ───────────────────────── HOME STORY ─────────────────────────
-# The logo's eye tells the story. As the visitor scrolls, its rings and pupil become a
-# Turkish coffee cup, the route from Istanbul to London, a pour, a cake, two eggs in a
-# pan, and the eye again. Without JavaScript the eye stays still and all text is there.
-STAGE_SVG = '<svg viewBox="-172 -172 344 344" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path class="route" d="M120 90Q70 -130 -120 -80" opacity="0"/><path class="spiral" d="M0.0 -0.0 L0.0 -0.3 L0.1 -0.6 L0.2 -0.9 L0.4 -1.2 L0.6 -1.5 L0.9 -1.7 L1.2 -1.9 L1.5 -2.1 L1.9 -2.2 L2.3 -2.3 L2.7 -2.3 L3.1 -2.3 L3.6 -2.2 L4.0 -2.1 L4.5 -1.9 L4.9 -1.6 L5.3 -1.3 L5.7 -0.9 L6.1 -0.5 L6.5 0.0 L6.8 0.5 L7.0 1.1 L7.2 1.7 L7.4 2.4 L7.5 3.1 L7.5 3.8 L7.4 4.6 L7.3 5.3 L7.1 6.1 L6.9 6.9 L6.5 7.6 L6.1 8.4 L5.6 9.1 L5.0 9.8 L4.3 10.4 L3.6 11.1 L2.8 11.6 L1.9 12.1 L1.0 12.6 L0.0 12.9 L-1.0 13.2 L-2.1 13.4 L-3.2 13.5 L-4.4 13.5 L-5.6 13.4 L-6.7 13.2 L-7.9 12.9 L-9.1 12.5 L-10.3 12.0 L-11.4 11.4 L-12.5 10.7 L-13.6 9.9 L-14.6 8.9 L-15.5 7.9 L-16.4 6.8 L-17.2 5.6 L-17.9 4.3 L-18.5 2.9 L-19.0 1.5 L-19.4 0.0 L-19.6 -1.5 L-19.8 -3.1 L-19.8 -4.8 L-19.7 -6.4 L-19.4 -8.0 L-19.0 -9.7 L-18.5 -11.3 L-17.8 -12.9 L-17.0 -14.5 L-16.0 -16.0 L-14.9 -17.4 L-13.7 -18.8 L-12.3 -20.1 L-10.9 -21.3 L-9.3 -22.4 L-7.6 -23.4 L-5.8 -24.2 L-3.9 -24.9 L-2.0 -25.4 L-0.0 -25.8 L2.1 -26.1 L4.1 -26.2 L6.3 -26.1 L8.4 -25.8 L10.5 -25.4 L12.6 -24.8 L14.7 -24.0 L16.7 -23.0 L18.7 -21.9 L20.6 -20.6 L22.4 -19.1 L24.0 -17.5 L25.6 -15.7 L27.1 -13.8 L28.4 -11.7 L29.5 -9.6 L30.5 -7.3 L31.3 -5.0 L31.9 -2.5 L32.3 -0.0 L32.5 2.6 L32.5 5.2 L32.4 7.8 L32.0 10.4 L31.3 13.0 L30.5 15.5 L29.5 18.1 L28.2 20.5 L26.8 22.9 L25.1 25.1 L23.3 27.3 L21.3 29.3 L19.1 31.1 L16.7 32.8 L14.2 34.3 L11.6 35.6 L8.8 36.8 L6.0 37.7 L3.0 38.3 L0.0 38.8 L-3.1 39.0 L-6.2 38.9 L-9.3 38.6 L-12.4 38.1 L-15.5 37.3 L-18.5 36.3 L-21.4 35.0 L-24.3 33.5 L-27.1 31.7 L-29.7 29.7 L-32.2 27.5 L-34.5 25.1 L-36.6 22.5 L-38.6 19.7 L-40.3 16.7 L-41.8 13.6 L-43.0 10.3 L-44.0 7.0 L-44.8 3.5 L-45.2 0.0 L-45.4 -3.6 L-45.3 -7.2 L-44.9 -10.8 L-44.2 -14.4 L-43.3 -17.9 L-42.0 -21.4 L-40.5 -24.8 L-38.7 -28.1 L-36.6 -31.3 L-34.3 -34.3 L-31.7 -37.1 L-28.9 -39.7 L-25.8 -42.1 L-22.6 -44.3 L-19.2 -46.3 L-15.6 -47.9 L-11.8 -49.3 L-8.0 -50.4 L-4.0 -51.2 L-0.0 -51.7 L4.1 -51.9 L8.2 -51.7 L12.3 -51.2 L16.4 -50.4 L20.4 -49.2 L24.3 -47.8 L28.2 -46.0 L31.9 -43.9 L35.5 -41.5 L38.8 -38.8 L42.0 -35.9 L45.0 -32.7 L47.7 -29.2 L50.1 -25.5 L52.2 -21.6 L54.1 -17.6 L55.6 -13.3 L56.8 -9.0 L57.7 -4.5 L58.2 -0.0 L58.3 4.6 L58.1 9.2 L57.5 13.8 L56.5 18.4 L55.2 22.9 L53.5 27.3 L51.5 31.6 L49.1 35.7 L46.4 39.7 L43.4 43.4 L40.1 46.9 L36.5 50.2 L32.6 53.2 L28.5 55.8 L24.1 58.2 L19.6 60.2 L14.9 61.9 L10.0 63.2 L5.0 64.1 L0.0 64.6 L-5.1 64.7 L-10.2 64.5 L-15.3 63.8 L-20.4 62.7 L-25.3 61.2 L-30.2 59.3 L-34.9 57.0 L-39.5 54.4 L-43.9 51.3 L-48.0 48.0 L-51.8 44.3 L-55.4 40.3 L-58.7 36.0 L-61.6 31.4 L-64.2 26.6 L-66.4 21.6 L-68.2 16.4 L-69.6 11.0 L-70.5 5.6 L-71.1 0.0 L-71.2 -5.6 L-70.8 -11.2 L-70.1 -16.8 L-68.8 -22.4 L-67.2 -27.8 L-65.1 -33.1 L-62.5 -38.3 L-59.6 -43.3 L-56.3 -48.0 L-52.5 -52.5 L-48.5 -56.7 L-44.1 -60.6 L-39.3 -64.2 L-34.3 -67.4 L-29.1 -70.1 L-23.6 -72.5 L-17.9 -74.5 L-12.0 -75.9 L-6.1 -77.0 L-0.0 -77.5 L6.1 -77.6 L12.2 -77.2 L18.3 -76.3 L24.4 -75.0 L30.3 -73.1 L36.1 -70.8 L41.7 -68.0 L47.1 -64.8 L52.2 -61.2 L57.1 -57.1 L61.7 -52.7 L65.9 -47.9 L69.7 -42.7 L73.1 -37.3 L76.1 -31.5 L78.7 -25.6 L80.7 -19.4 L82.3 -13.0 L83.4 -6.6 L84.0 -0.0" opacity="0"/><path class="handle" d="M81 -16C122 -16 122 16 81 16" opacity="0"/><path class="pan" d="M83 83L150 150" stroke-width="13" opacity="0"/><circle class="rA" cx="0" cy="21.66" r="46.9"/><circle class="rB" cx="0" cy="33.34" r="46.9"/><path class="gap" d="M0 0L0 -100A100 100 0 0 1 78.18 -62.35Z" stroke="none" opacity="0"/><line class="ry" pathLength="1" x1="0" y1="-25.25" x2="0" y2="-160"/><line class="ry" pathLength="1" x1="13.66" y1="-23.13" x2="43.91" y2="-107.5"/><line class="ry" pathLength="1" x1="24.79" y1="-18.13" x2="99.66" y2="-110"/><line class="ry" pathLength="1" x1="34.41" y1="-10.25" x2="82.41" y2="-41.5"/><line class="ry" pathLength="1" x1="-34.41" y1="-10.25" x2="-82.41" y2="-41.5"/><line class="ry" pathLength="1" x1="-24.79" y1="-18.13" x2="-99.66" y2="-110"/><line class="ry" pathLength="1" x1="-13.66" y1="-23.13" x2="-43.91" y2="-107.5"/><circle class="rB2" cx="0" cy="33.34" r="46.9" opacity="0"/><circle class="d2" cx="0" cy="27.5" r="15.94" fill="currentColor" stroke="none" opacity="0"/><path class="slice" d="M0 0L0 -96A96 96 0 0 1 75.06 -59.86Z" opacity="0"/><circle class="d" cx="0" cy="27.5" r="15.94" fill="currentColor" stroke="none"/><g class="word" stroke="none" transform="translate(-101.04 -160) scale(1.25)">__WORD__</g><g class="lab" stroke="none" fill="currentColor" opacity="0"><text x="120" y="122" text-anchor="middle">Istanbul, 2020</text><text x="-120" y="-102" text-anchor="middle">London, 2025</text></g></svg>'.replace("__WORD__", LOGO_WORD)
-
-STORY_JS = r"""
-(function(){var st=document.querySelector('.story');if(!st)return;
-var stage=st.querySelector('.stage'),svg=stage.querySelector('svg');
-function q(s){return svg.querySelector(s)}
-var A=q('.rA'),B=q('.rB'),D=q('.d'),E=q('.rB2'),F=q('.d2'),
-R=[].slice.call(svg.querySelectorAll('.ry')),route=q('.route'),spiral=q('.spiral'),
-handle=q('.handle'),slice=q('.slice'),gap=q('.gap'),word=q('.word'),lab=q('.lab'),
-pan=q('.pan'),chs=[].slice.call(st.querySelectorAll('.ch'));
-if(!route.getTotalLength||!chs.length)return;
-var RL=route.getTotalLength(),SL=spiral.getTotalLength(),
-reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,
-Z=[0,0,0,0,0],none=[Z,Z,Z,Z,Z,Z,Z],cut=[],i,a,
-logo=[[0,-25.25,0,-160,1],[13.66,-23.13,43.91,-107.5,1],[24.79,-18.13,99.66,-110,1],
-[34.41,-10.25,82.41,-41.5,1],[-34.41,-10.25,-82.41,-41.5,1],[-24.79,-18.13,-99.66,-110,1],
-[-13.66,-23.13,-43.91,-107.5,1]],
-seeds=[[-4,-88,8,-91,1],[66,-62,75,-55,1],[92,-18,95,-6,1],[-10,82,2,79,1],[-84,50,-76,59,1],
-[-96,-22,-93,-34,1],[-52,-76,-42,-82,1]];
-for(i=0;i<7;i++){a=-Math.PI/2+i*2*Math.PI/7;cut.push([0,0,96*Math.cos(a),96*Math.sin(a),1]);}
-function L(x,y,t){return x+(y-x)*t}
-function cl(t){return t<0?0:t>1?1:t}
-function ez(t){return t*t*(3-2*t)}
-/* x: handle, route, routeDraw, spiral, spiralDraw, slice, sliceOut, word, labels, pan */
-function eye(w){return{A:[0,21.66,46.9,1],B:[0,33.34,46.9,1],D:[0,27.5,15.94,1],E:[0,33.34,46.9,0],F:[0,27.5,15.94,0],R:logo,x:[0,0,w,0,w,0,0,w,0,0]};}
-function scene(n,u){var p,e=ez(u),dx;if(n===0)return eye(0);n--;
-if(n===0)return{A:[0,0,84,1],B:[0,0,74,1],D:[0,0,L(54,64,e),1],E:[42,28,38,0],F:[42,28,13,0],R:none,x:[1,0,0,0,0,0,0,0,0,0]};
-if(n===1){p=route.getPointAtLength(RL*e);return{A:[120,90,9,1],B:[-120,-80,9,1],D:[p.x,p.y,6,1],E:[42,28,38,0],F:[42,28,13,0],R:none,x:[0,1,e,0,0,0,0,0,1,0]};}
-if(n===2){p=spiral.getPointAtLength(SL*u);return{A:[0,0,110,1],B:[0,0,98,1],D:[p.x,p.y,7,1],E:[42,28,38,0],F:[42,28,13,0],R:none,x:[0,0,1,1,u,0,0,0,0,0]};}
-if(n===3)return{A:[0,0,118,1],B:[0,0,96,1],D:[0,0,3,1],E:[42,28,38,0],F:[42,28,13,0],R:cut,x:[0,0,1,0,1,1,42*e,0,0,0]};
-if(n===4){dx=L(-8,8,e);return{A:[0,0,118,1],B:[-38,-14,38,1],D:[-38+dx,-14,13,1],E:[42,28,38,1],F:[42+dx,28,13,1],R:seeds,x:[0,0,1,0,1,0,0,0,0,1]};}
-return eye(1);}
-function mix(s,t,k){var o={},key,j,m;for(key in s){if(key==='R'){o.R=[];for(j=0;j<7;j++){o.R[j]=[];for(m=0;m<5;m++)o.R[j][m]=L(s.R[j][m],t.R[j][m],k);}}
-else{o[key]=[];for(j=0;j<s[key].length;j++)o[key][j]=L(s[key][j],t[key][j],k);}}return o;}
-function circ(el,v){el.setAttribute('cx',v[0].toFixed(2));el.setAttribute('cy',v[1].toFixed(2));el.setAttribute('r',Math.max(0,v[2]).toFixed(2));el.setAttribute('opacity',v[3].toFixed(3));}
-var last=-9,lastCh=-1,lx=0,ly=0,tx=0,ty=0;
-function draw(P){var n=Math.max(0,Math.min(6,Math.floor(P))),f=P-n,k=ez(cl((f-.3)/.4)),
-s=scene(n,cl((P-(n-.3))/.6)),j,r,x,aw;
-if(n<6&&k>0)s=mix(s,scene(n+1,cl((P-(n+.7))/.6)),k);
-aw=cl((.35-P)/.2)+cl((P-5.65)/.2);
-s.D[0]+=lx*aw;s.D[1]+=ly*aw;
-circ(A,s.A);circ(B,s.B);circ(D,s.D);circ(E,s.E);circ(F,s.F);
-for(j=0;j<7;j++){r=s.R[j];R[j].setAttribute('x1',r[0].toFixed(2));R[j].setAttribute('y1',r[1].toFixed(2));R[j].setAttribute('x2',r[2].toFixed(2));R[j].setAttribute('y2',r[3].toFixed(2));R[j].setAttribute('opacity',r[4].toFixed(3));}
-x=s.x;handle.setAttribute('opacity',x[0].toFixed(3));
-route.setAttribute('opacity',x[1].toFixed(3));route.setAttribute('stroke-dasharray',RL);route.setAttribute('stroke-dashoffset',(RL*(1-x[2])).toFixed(2));
-spiral.setAttribute('opacity',x[3].toFixed(3));spiral.setAttribute('stroke-dasharray',SL);spiral.setAttribute('stroke-dashoffset',(SL*(1-x[4])).toFixed(2));
-slice.setAttribute('opacity',x[5].toFixed(3));gap.setAttribute('opacity',x[5].toFixed(3));
-slice.setAttribute('transform','translate('+(x[6]*.4339).toFixed(2)+' '+(-x[6]*.901).toFixed(2)+')');
-word.setAttribute('opacity',x[7].toFixed(3));lab.setAttribute('opacity',x[8].toFixed(3));
-pan.setAttribute('opacity',x[9].toFixed(3));
-st.classList.toggle('dark',P>4.5&&P<5.5);stage.classList.toggle('awake',aw>.9);
-j=Math.max(0,Math.min(6,Math.round(P)));
-if(j!==lastCh){lastCh=j;chs.forEach(function(c,m){c.classList.toggle('on',m===j)});}}
-function prog(){var sy=window.pageYOffset||0,vh=window.innerHeight,sr=stage.getBoundingClientRect(),
-stacked=sr.width>st.clientWidth*.9,y=sy+(stacked?sr.height+(vh-sr.height)/2:vh/2),
-C=chs.map(function(c){var b=c.getBoundingClientRect();return b.top+sy+b.height/2}),m,P;
-C[0]=Math.min(C[0],stacked?sr.height+(vh-sr.height)/2:vh/2)+40;if(y<=C[0])P=0;
-else if(y>=C[6])P=6+(y-C[6])/(C[6]-C[5]);
-else{for(m=0;m<6;m++)if(y<C[m+1])break;P=m+(y-C[m])/(C[m+1]-C[m]);}
-P=Math.max(-.3,Math.min(6.3,P));return reduce?Math.round(P):P;}
-var tick=false;
-function frame(){tick=false;var P=prog(),mv=Math.abs(tx-lx)+Math.abs(ty-ly)>.05;lx+=(tx-lx)*.16;ly+=(ty-ly)*.16;
-if(mv||Math.abs(P-last)>.0005){last=P;draw(P);}if(mv)ask();}
-function ask(){if(!tick){tick=true;requestAnimationFrame(frame);}}
-if(!reduce){stage.classList.add('intro');setTimeout(function(){stage.classList.remove('intro')},1900);
-addEventListener('pointermove',function(ev){if(ev.pointerType==='touch')return;var r=stage.getBoundingClientRect(),
-dx=ev.clientX-r.left-r.width/2,dy=ev.clientY-r.top-r.height*.57,d=Math.hypot(dx,dy)||1,k=Math.min(d/12,17)/d;
-tx=dx*k;ty=dy*k;ask();},{passive:true});}
-st.classList.add('live');
-addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);
-frame();})();
-"""
+# story.js draws the animation. This still logo is what shows without JavaScript.
+STORY_JS = (ROOT / "story.js").read_text(encoding="utf-8")
+STILL_EYE = ('<svg class="still" viewBox="-4 -4 169.66 202" aria-hidden="true">'
+             + LOGO_ICON + "</svg>")
 
 # ───────────────────────── STYLES ─────────────────────────
 CSS = """
@@ -325,7 +255,8 @@ address{font-style:normal}
 @media (max-width:52rem){
   .top{justify-content:space-between}
   .top nav{order:3;width:100%;margin:0}
-  .nav{justify-content:space-between;gap:0 .75rem}
+  .nav{justify-content:space-between;gap:0 .375rem}
+  .nav a{font-size:clamp(.875rem,4vw,1rem)}
   .top .btn{min-height:2.5rem;padding:.375rem .875rem;font-size:.9375rem}
 }
 
@@ -393,27 +324,40 @@ figcaption{padding-top:.625rem;font-size:.9375rem;line-height:1.4}
 .qs .qa{margin:0;align-content:start}
 @media (max-width:52rem){.qs{grid-template-columns:minmax(0,1fr)}}
 
-.story-band{background:var(--cream);color:var(--ink)}
-.story{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--gap)}
-.stage{position:sticky;top:calc(50vh - min(19rem,42vh));order:2;align-self:start;
-  height:min(38rem,84vh);--sbg:var(--cream)}
-.stage svg{width:100%;height:100%;overflow:visible}
-.stage .gap,.stage .slice{fill:var(--sbg)}
-.stage text{font:500 14px var(--text)}
-.ch{display:grid;gap:1.25rem;align-content:center;max-width:32rem;min-height:78vh}
-.ch:first-child{min-height:calc(100vh - 6rem);max-width:38rem}
-.ch h2{font-size:clamp(2.25rem,5vw,3.75rem);line-height:1.04}
+.story-band{position:relative;background:var(--cream);color:var(--ink)}
+.still{width:9rem;height:auto;margin-block:2rem}
+.ch{display:grid;gap:1.125rem;align-content:start;max-width:33rem;padding-block:1.5rem}
+.ch h2{font-size:clamp(2rem,4.6vw,3.75rem);line-height:1.04}
 .ch .btn{justify-self:start}
-.story-band:has(.dark){background:var(--ink);color:var(--cream)}
-.dark .stage{--sbg:var(--ink)}
+.home .top{position:absolute;z-index:3;left:0;right:0}
+.home:not(:has(.live)) .story-band{padding-top:7rem}
+.live .still{display:none}
+.live .story{height:760vh;height:760svh}
+.live .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.live canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.live .chapters{position:relative;height:100%;pointer-events:none}
+.live .ch{position:absolute;left:var(--pad);width:min(33rem,42%);max-width:none;top:44%;
+  transform:translateY(-50%);padding:0;opacity:0}
+.live .ch:first-of-type{width:min(37rem,48%);top:47%}
+.live .ch.on{opacity:1;pointer-events:auto}
+.dark .ch{color:var(--cream)}
 .dark .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 @media (max-width:52rem){
-  .story{grid-template-columns:minmax(0,1fr)}
-  .stage{order:0;top:0;z-index:2;height:36vh;height:36svh;margin-inline:calc(var(--pad)*-1);
-    padding-block:.75rem;background:var(--sbg)}
-  .ch{align-content:start;min-height:52vh;min-height:52svh;padding-top:1.5rem}
-  .ch:first-child{min-height:58vh;min-height:58svh;padding-top:.75rem;gap:1rem}
+  .live .ch,.live .ch:first-of-type{left:var(--pad);right:var(--pad);width:auto;top:56%;transform:none;gap:.75rem}
+  .live .ch:first-of-type{top:49.5%}
+  .live .ch:first-of-type .kick{display:none}
+  .live h1{font-size:clamp(1.875rem,min(9.4vw,5.4svh),2.5rem)}
+  .live .ch p{line-height:1.45}
 }
+@media (max-width:52rem) and (max-height:38rem){.live .ch .lede{display:none}
+  .live .ch{gap:.5rem!important;top:54%!important}.live .ch:first-of-type{top:50%!important}
+  .live .ch p{font-size:.9375rem;line-height:1.35}.live .ch h2{font-size:1.75rem}.live .ch .btn{min-height:2.5rem}}
+@media (prefers-reduced-motion:no-preference){
+  .live .ch{transition:opacity .35s ease,translate .5s ease;translate:0 1.25rem}
+  .live .ch.past{translate:0 -1.25rem}
+  .live .ch.on{translate:0 0}
+}
+
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem clamp(1.25rem,2.5vw,2rem)}
 .trio .dish img{aspect-ratio:4/5}
 @media (max-width:52rem){.trio{grid-template-columns:minmax(0,1fr)}.trio .dish img{aspect-ratio:1/1}}
@@ -427,19 +371,6 @@ figcaption{padding-top:.625rem;font-size:.9375rem;line-height:1.4}
 @media (max-width:60rem){.foot .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:30rem){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
 
-.stage .d{transform-box:fill-box;transform-origin:center}
-@media (prefers-reduced-motion:no-preference){
-  .story-band,.stage{transition:background-color .45s ease,color .45s ease}
-  .stage .gap,.stage .slice{transition:fill .45s ease}
-  .live .ch{transition:opacity .4s ease}
-  .live .ch:not(.on){opacity:.35}
-  .stage.awake .d{animation:blink 6s 1.5s infinite}
-  .stage.intro .ry{stroke-dasharray:1;animation:draw .9s cubic-bezier(.6,0,.2,1) .5s backwards}
-  .stage.intro .d{animation:open .6s cubic-bezier(.3,1.6,.5,1) .25s backwards}
-}
-@keyframes draw{from{stroke-dashoffset:1}}
-@keyframes open{from{transform:scale(0)}}
-@keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.06)}}
 """
 
 STATUS_JS = """
@@ -775,7 +706,7 @@ def page_home(c):
          "<p>Syrups and infusions are made in house.</p>" + link("coffee", "Coffee")),
         ("Monday to Friday", "Weekdays we bake.",
          "<p>San Sebastián cheesecake, honey cake and Napoleon, baked on site and sold by "
-         "the slice. Morning at WOLK is served until 2pm.</p>"
+         "the slice.</p>"
          "<p>Whole cakes to order, with 48 hours' notice.</p>"
          f'<p class="ctas">{link("cakes", "Cakes")}{order_btn("home-bake", ghost=True)}</p>'),
         ("Saturday & Sunday only, 8am–2pm", "Weekends we cook.",
@@ -785,8 +716,8 @@ def page_home(c):
          "<p>Open every day, 7:30am–5:30pm. 10 minutes' walk from Richmond station. Walk "
          "in, bring the dog, sit outside.</p>" + link("visit", "Find us")),
     ]
-    b = ('<section class="story-band"><div class="wrap"><div class="story">'
-         f'<div class="stage" aria-hidden="true">{STAGE_SVG}</div><div class="chapters">'
+    b = ('<section class="story-band"><div class="story"><div class="pin">'
+         f'<div class="wrap chapters">{STILL_EYE}'
          '<div class="ch"><p class="kick">Born in Istanbul, Brewed in London.</p>'
          "<h1>Specialty coffee, cakes and weekend brunch in Richmond.</h1>"
          '<p class="lede">WOLK Coffee &amp; Cakes is a specialty coffee shop and bakery at '
@@ -1115,7 +1046,7 @@ def render(slug, preview):
 <style>{CSS}</style>
 {ld(schema)}
 </head>
-<body>
+<body{' class="home"' if p.get("story") else ""}>
 {header(c, slug)}<main id="main">{keep_times(p["body"])}</main>{keep_times(footer(c))}{js}
 </body>
 </html>
