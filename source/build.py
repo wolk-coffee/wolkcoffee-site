@@ -149,8 +149,12 @@ FAQ = [
     ("Coffee & drinks", [
         ("What coffee do you serve?",
          "Espresso drinks, batch brew, single origin pour over and Turkish coffee."),
+        ("Who roasts your beans?",
+         "We work with Elsewhere Coffee, who roast in Deptford, south-east London, "
+         "and pour their whole range. On espresso it is Daydreamer and Juicebox, and the decaf is Night Rider."),
         ("Do you have decaf and plant milks?",
-         "Yes. Decaf coffee, oat milk and coconut milk."),
+         "Yes. The decaf is Night Rider, from Elsewhere Coffee. Milk is whole, "
+         "semi-skimmed, oat or coconut."),
         ("Do you use flavoured syrups?",
          "Only our own. Syrups and infusions are made in house."),
         ("Do you serve Turkish coffee and Turkish tea?",
@@ -769,13 +773,17 @@ def page_coffee(c):
     b = hero("Specialty coffee in Richmond", "Coffee at WOLK",
              "Espresso, batch brew, pour over and Turkish coffee at 16 Hill Rise. Every "
              "day, 7:30am–5:30pm.")
+    b += row("The beans",
+             "<p>We work with Elsewhere Coffee, who roast in Deptford, south-east "
+             "London. We pour their whole range.</p>"
+             "<p>On espresso: Daydreamer and Juicebox. Decaf is Night Rider.</p>")
     b += row("Espresso Bar", menu_list(ESPRESSO_BAR))
     b += row("Filter", menu_list(FILTER))
     b += row("Turkish", menu_list(TURKISH))
     b += row("Not coffee", menu_list(NOT_COFFEE) +
              f'<p class="more"><a href="{c.href("menu")}">Tea and the full menu</a></p>')
     b += row("Good to know",
-             "<p>Decaf, oat milk and coconut milk are available.</p>"
+             "<p>Milk: whole, semi-skimmed, oat and coconut.</p>"
              "<p>Syrups and infusions are made in house.</p>"
              "<p>Coffee beans to take home, from £12.00 a bag.</p>")
     return dict(
@@ -982,7 +990,8 @@ Key facts:
 - Weekend brunch: Saturday and Sunday only, 8am–2pm. Menemen, çılbır, Turkish Breakfast Bowl, syrnyky. There is no brunch on weekdays.
 - Weekdays: Morning at WOLK (toasts and croissant sandwiches) until 2pm.
 - Walk-in only. Dogs welcome. Tables outside. Step-free entrance. Wi-Fi.
-- Decaf, oat milk and coconut milk available. Syrups and infusions are made in house.
+- Roaster: Elsewhere Coffee, Deptford, London. WOLK pours their whole range. Espresso: Daydreamer and Juicebox. Decaf: Night Rider.
+- Milk: whole, semi-skimmed, oat and coconut. Syrups and infusions are made in house.
 - Whole cakes are ordered at https://www.wolkcakes.co.uk/ with 48 hours' notice.
 - Contact: {EMAIL}
 
