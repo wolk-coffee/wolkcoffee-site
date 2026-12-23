@@ -151,7 +151,8 @@ FAQ = [
          "Espresso drinks, batch brew, single origin pour over and Turkish coffee."),
         ("Who roasts your beans?",
          "We work with Elsewhere Coffee, who roast in Deptford, south-east London, "
-         "and pour their whole range. On espresso it is Daydreamer and Juicebox, and the decaf is Night Rider."),
+         "and serve their whole range, on rotation as batch brew and by the cup as pour "
+         "over. On espresso it is Daydreamer and Juicebox, and the decaf is Night Rider."),
         ("Do you have decaf and plant milks?",
          "Yes. The decaf is Night Rider, from Elsewhere Coffee. Milk is whole, "
          "semi-skimmed, oat or coconut."),
@@ -775,7 +776,8 @@ def page_coffee(c):
              "day, 7:30am–5:30pm.")
     b += row("The beans",
              "<p>We work with Elsewhere Coffee, who roast in Deptford, south-east "
-             "London. We pour their whole range.</p>"
+             "London. Their whole range is here: on rotation as batch brew, and by "
+             "the cup as pour over.</p>"
              "<p>On espresso: Daydreamer and Juicebox. Decaf is Night Rider.</p>")
     b += row("Espresso Bar", menu_list(ESPRESSO_BAR))
     b += row("Filter", menu_list(FILTER))
@@ -990,7 +992,7 @@ Key facts:
 - Weekend brunch: Saturday and Sunday only, 8am–2pm. Menemen, çılbır, Turkish Breakfast Bowl, syrnyky. There is no brunch on weekdays.
 - Weekdays: Morning at WOLK (toasts and croissant sandwiches) until 2pm.
 - Walk-in only. Dogs welcome. Tables outside. Step-free entrance. Wi-Fi.
-- Roaster: Elsewhere Coffee, Deptford, London. WOLK pours their whole range. Espresso: Daydreamer and Juicebox. Decaf: Night Rider.
+- Roaster: Elsewhere Coffee, Deptford, London. WOLK serves their whole range, on rotation as batch brew and as pour over. Espresso: Daydreamer and Juicebox. Decaf: Night Rider.
 - Milk: whole, semi-skimmed, oat and coconut. Syrups and infusions are made in house.
 - Whole cakes are ordered at https://www.wolkcakes.co.uk/ with 48 hours' notice.
 - Contact: {EMAIL}
