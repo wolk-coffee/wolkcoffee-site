@@ -33,6 +33,8 @@ def order_btn(spot, label="Order a whole cake", ghost=False):
     return (f'<a class="{cls}" href="{cakes_url(spot)}" target="_blank" '
             f'rel="noopener">{label}<span aria-hidden="true"> ↗</span></a>')
 LASTMOD = "2026-10-05"
+LASTMOD_BY_PAGE = {"coffee": "2026-12-23", "faq": "2026-12-23"}  # pages changed after LASTMOD
+INDEXNOW_KEY = "9d2ae1e2ccd6f66017fe070081be15b8"  # public by design: lets Bing accept URL updates from this site
 
 FONTS = ("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500"
          "&family=DM+Serif+Display&family=DM+Serif+Text:ital@0;1&display=swap")
@@ -1011,7 +1013,7 @@ Key facts:
 
 
 def sitemap():
-    urls = "".join(f"<url><loc>{canonical(s)}</loc><lastmod>{LASTMOD}</lastmod></url>\n"
+    urls = "".join(f"<url><loc>{canonical(s)}</loc><lastmod>{LASTMOD_BY_PAGE.get(s, LASTMOD)}</lastmod></url>\n"
                    for s in PAGES)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -1032,6 +1034,7 @@ def main():
             render(slug, preview=True, fragment=(slug == "")), encoding="utf-8")
     (dist / "404.html").write_text(page_404(), encoding="utf-8")
     (dist / "robots.txt").write_text(ROBOTS, encoding="utf-8")
+    (dist / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (dist / "llms.txt").write_text(LLMS, encoding="utf-8")
     (dist / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     (dist / "logo.svg").write_text(LOGO_FILE, encoding="utf-8")
