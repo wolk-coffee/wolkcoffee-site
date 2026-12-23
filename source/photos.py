@@ -18,7 +18,6 @@ SHOTS = {
     "menemen-bowl": ("IMG_0253", (0, .1, 1, .9)),
     "menemen-feta": ("IMG_0070", (0, 0, 1, .71)),
     "avocado-egg": ("IMG_0451", (0, .06, 1, 1)),
-    "avocado-egg-side": ("IMG_0452", (0, .17, 1, .92)),
     "avocado-toast": ("IMG_0033", (0, .235, 1, .885)),
     "feta-pepper": ("IMG_0261", (0, .06, 1, .955)),
     "cheesecake": ("DSC06822", (0, 0, 1, 1)),

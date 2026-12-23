@@ -375,8 +375,6 @@ PHOTOS = {
                      "Menemen with feta"),
     "avocado-egg": ("Avocado on toast with a poached egg, salad leaves, seeds and chilli",
                     "Avocado on Toast, with an egg added"),
-    "avocado-egg-side": ("Avocado on sourdough toast with a poached egg, side view",
-                         "Avocado on Toast, with an egg added"),
     "avocado-toast": ("Avocado on toast with tomato, rocket and seeds",
                       "Avocado on Toast"),
     "feta-pepper": ("Feta and roasted red pepper on sourdough toast with rocket and sesame",
